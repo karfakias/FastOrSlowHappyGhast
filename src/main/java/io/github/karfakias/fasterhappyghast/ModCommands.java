@@ -1,12 +1,14 @@
 package io.github.karfakias.fasterhappyghast;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.DoubleArgumentType;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.DoubleArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.Permissions;
 
 import java.math.BigDecimal;
 
@@ -16,7 +18,7 @@ public final class ModCommands {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("happyghast")
-                        .requires(Commands.hasPermission(Commands.LEVEL_ADMINS))
+                        .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_ADMIN)))
                         .executes(context -> sendHelp(context.getSource()))
                         .then(Commands.literal("help")
                                 .executes(context -> sendHelp(context.getSource())))
@@ -26,16 +28,16 @@ public final class ModCommands {
                                 .executes(context -> reloadConfig(context.getSource())))
                         .then(Commands.literal("set")
                                 .then(Commands.literal(ModConfig.TAMED_IDLE_SPEED_KEY)
-                                        .then(Commands.argument("speed", DoubleArgumentType.doubleArg(0.0D))
+                                        .then(Commands.argument("speed", DoubleArgument.doubleArg(0.0D))
                                                 .executes(context -> setTamedIdleSpeed(
                                                         context.getSource(),
-                                                        DoubleArgumentType.getDouble(context, "speed")
+                                                        DoubleArgument.getDouble(context, "speed")
                                                 ))))
                                 .then(Commands.literal(ModConfig.RIDDEN_SPEED_KEY)
-                                        .then(Commands.argument("speed", DoubleArgumentType.doubleArg(0.0D))
+                                        .then(Commands.argument("speed", DoubleArgument.doubleArg(0.0D))
                                                 .executes(context -> setRiddenSpeed(
                                                         context.getSource(),
-                                                        DoubleArgumentType.getDouble(context, "speed")
+                                                        DoubleArgument.getDouble(context, "speed")
                                                 ))))));
     }
 
