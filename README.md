@@ -1,6 +1,6 @@
 # Fast or Slow Happy Ghast
 
-Fast or Slow Happy Ghast is a server-side Fabric mod for Minecraft 26.3.
+Fast or Slow Happy Ghast is a server-side Fabric mod for Minecraft 26.4.
 
 Requires Java 25 or newer and Fabric Loader 0.19.5 or newer. Fabric API is not required.
 
